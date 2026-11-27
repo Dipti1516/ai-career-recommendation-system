@@ -14,7 +14,7 @@ const Navbar = () => {
                 <div className="flex items-center justify-between h-16">
                     <Link to="/" className="flex items-center gap-2 no-underline">
                         <span className="text-2xl">🧭</span>
-                        <span className="text-ink font-bold text-lg">Career Navigator</span>
+                        <span className="text-ink font-bold text-lg">SkillPulse AI</span>
                     </Link>
                     <div className="flex items-center gap-1">
                         {LINKS.map(link => (

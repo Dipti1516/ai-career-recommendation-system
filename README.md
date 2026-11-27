@@ -1,4 +1,4 @@
-# Career Navigator
+# SkillPulse AI
 
 An AI-powered career recommendation platform that guides students from their academic scores, skills and interests to a concrete career path: **Domain → Role → Specialization → Skill Gap → Career Roadmap**.
 
@@ -8,7 +8,7 @@ Built with **FastAPI**, **scikit-learn** and **React**.
 
 ## Overview
 
-Many students in Nepal only know a handful of career options. Career Navigator addresses two problems:
+Many students in Nepal only know a handful of career options. SkillPulse AI addresses two problems:
 
 - **Career awareness:** a Career Explorer for browsing 13 domains and their roles, specializations and technologies without taking a quiz.
 - **Career matching:** a recommendation wizard that takes a student profile and recommends a domain, role and specialization, then shows the skill gap and an education-stage-aware learning roadmap.

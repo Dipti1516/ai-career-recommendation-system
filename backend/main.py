@@ -13,7 +13,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from routes import explorer_routes, recommend_routes, eda_routes, ml_routes
 
 app = FastAPI(
-    title="Career Navigator API",
+    title="SkillPulse AI",
     version="1.0.0",
     description="Hierarchical (Domain -> Role -> Specialization -> Technology) career recommendation system",
 )
@@ -35,7 +35,7 @@ app.include_router(ml_routes.router)
 @app.get("/")
 def root():
     return {
-        "message": "Career Navigator API is running!",
+        "message": "SkillPulse AI is running!",
         "docs": "Visit /docs for API documentation",
         "endpoints": {
             "explorer": "/api/explorer/taxonomy",
