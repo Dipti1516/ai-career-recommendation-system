@@ -57,25 +57,47 @@ class StudentProfile(BaseModel):
     pref_handson_vs_theoretical: int = 3
     pref_tech_vs_people: int = 3
 
-    interests: Dict[str, int] = {}   # { "Programming": 2, "Football": 1, ... }
-    curious_interests: List[str] = []  # tags marked "curious to explore" -- light signal only
-    tools: Dict[str, int] = {}       # { "git": 2, "python": 1, ... } -- self-assessed, optional
-    na_subjects: List[str] = []      # score columns marked "not applicable to my stream"
+interests: Dict[str, int] = {}
+custom_interests: List[str] = []
+curious_interests: List[str] = []
+tools: Dict[str, int] = {}
+na_subjects: List[str] = []      # score columns marked "not applicable to my stream"
 
 
 def flatten_profile(profile: StudentProfile) -> dict:
     """Turn the nested profile into the flat dict every module expects."""
     student = profile.model_dump()
+
     interests = student.pop("interests")
+    custom_interests = student.pop("custom_interests")
     tools = student.pop("tools")
+
+    # Match custom interests against existing career-library tags.
+    # Exact matches can contribute to recommendations.
+    for custom in custom_interests:
+        matched_tag = next(
+            (
+                tag for tag in INTEREST_TAGS
+                if tag.strip().casefold() == custom.strip().casefold()
+            ),
+            None
+        )
+
+        if matched_tag:
+            interests[matched_tag] = max(
+                int(interests.get(matched_tag, 0)), 2
+            )
 
     for tag in INTEREST_TAGS:
         student[tag] = int(interests.get(tag, 0))
-    for domain, tags in INTEREST_TAXONOMY.items():
-        student[f"interest_agg__{domain}"] = sum(student[t] for t in tags)
 
-    # Tool columns default to 0 (no exposure) unless self-reported
+    for domain, tags in INTEREST_TAXONOMY.items():
+        student[f"interest_agg__{domain}"] = sum(
+            student[t] for t in tags
+        )
+
     from modules.data_loader import TOOL_COLS
+
     for tool in TOOL_COLS:
         student[tool] = int(tools.get(tool, 0))
 

@@ -181,18 +181,25 @@ const Recommend = () => {
     }
 
     const handleNext = () => {
-        if (step === 3 && Object.keys(interests).length < 3) {
-            setError('Choose at least 3 interests to help us understand you better')
-            return
-        }
-        setError(null)
-        setStep(s => s + 1)
+    const totalInterests = Object.keys(interests).length + customInterests.length
+
+    if (step === 3 && totalInterests < 3) {
+        setError('Choose at least 3 interests to help us understand you better')
+        return
     }
 
+    setError(null)
+    setStep(s => s + 1)
+}
+
     const buildStudentPayload = (tools) => ({
-        ...form, interests, tools: tools ?? {},
-        curious_interests: [...curiousTags], na_subjects: [...naSubjects],
-    })
+    ...form,
+    interests,
+    custom_interests: customInterests,
+    tools: tools ?? {},
+    curious_interests: [...curiousTags],
+    na_subjects: [...naSubjects],
+})
 
     const handleSubmit = async () => {
         setLoading(true)
