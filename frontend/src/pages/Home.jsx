@@ -41,7 +41,7 @@ const Home = () => (
         {/* ============================================================ */}
         <section className="max-w-6xl mx-auto py-12 md:py-14 border-t border-line">
             <h2 className="text-2xl font-bold text-ink text-center mb-8">
-                How Career Navigator helps
+                How SkillPulse AI helps
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-4 gap-5">
                 {HELPS.map(s => (
@@ -89,7 +89,7 @@ const Home = () => (
         <footer className="max-w-6xl mx-auto py-8 border-t border-line text-center">
             <div className="flex items-center justify-center gap-2 mb-1.5">
                 <span className="text-lg">🧭</span>
-                <span className="text-ink font-bold text-sm">Career Navigator</span>
+                <span className="text-ink font-bold text-sm">SkillPulse AI</span>
             </div>
         </footer>
     </div>

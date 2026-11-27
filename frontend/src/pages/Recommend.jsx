@@ -713,7 +713,7 @@ const Recommend = () => {
                         <h3 className="text-ink font-bold mb-4">👋 About You</h3>
                         <label className="text-ink-muted text-sm block mb-1">What should we call you? (optional)</label>
                         <input type="text" value={form.name} onChange={e => update('name', e.target.value)}
-                               placeholder="e.g. Pratik" className="input-field mb-4" />
+                               placeholder="Enter your name" className="input-field mb-4" />
                         <label className="text-ink-muted text-sm block mb-1">Current Education Level</label>
                         <select value={form.education_level} onChange={e => update('education_level', e.target.value)}
                                 className="input-field mb-5">
