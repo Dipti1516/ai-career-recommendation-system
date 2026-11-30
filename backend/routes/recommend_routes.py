@@ -55,13 +55,15 @@ class StudentProfile(BaseModel):
     pref_indoor_vs_outdoor: int = 3
     pref_structured_vs_flexible: int = 3
     pref_handson_vs_theoretical: int = 3
+   
     pref_tech_vs_people: int = 3
 
-interests: Dict[str, int] = {}
-custom_interests: List[str] = []
-curious_interests: List[str] = []
-tools: Dict[str, int] = {}
-na_subjects: List[str] = []      # score columns marked "not applicable to my stream"
+    interests: Dict[str, int] = {}
+    custom_interests: List[str] = []
+    curious_interests: List[str] = []
+    tools: Dict[str, int] = {}
+    na_subjects: List[str] = []
+     # score columns marked "not applicable to my stream"
 
 
 def flatten_profile(profile: StudentProfile) -> dict:
