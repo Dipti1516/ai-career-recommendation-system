@@ -18,13 +18,20 @@ app = FastAPI(
     description="Hierarchical (Domain -> Role -> Specialization -> Technology) career recommendation system",
 )
 
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origin_regex=r"http://localhost:\d+",
+    allow_origins=[
+        "https://skillpulseaifrontend.vercel.app",
+        "https://skillpulseaifrontend-pvo6oyol3-diptis-projects-02028b2f.vercel.app",
+        "http://localhost:3000",
+        "http://localhost:5173",
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
 
 app.include_router(explorer_routes.router)
 app.include_router(recommend_routes.router)
